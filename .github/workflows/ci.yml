@@ -1,0 +1,23 @@
+name: Verify AI Sense
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test core analysis and API
+        run: node --test tests/core.test.mjs tests/api.test.mjs
+      - name: Check browser module
+        run: node --check public/app.js
+      - name: Verify reproducible Pages output
+        run: |
+          node scripts/build-offline-demo.mjs --pages
+          git diff --exit-code -- docs/
