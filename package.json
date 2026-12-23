@@ -1,0 +1,8 @@
+{
+  "name": "ai-sense-breath-research",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": { "dev": "node server.mjs", "build": "node scripts/build-offline-demo.mjs --pages", "build:pages": "node scripts/build-offline-demo.mjs --pages", "build:worker": "node scripts/build.mjs", "test": "node --test tests/*.test.mjs" }
+}

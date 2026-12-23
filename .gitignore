@@ -1,0 +1,14 @@
+dist/
+.data/
+outputs/
+.sites-runtime/
+.wrangler/
+.env*
+*.sqlite*
+.openai/
+*.pem
+*.key
+*.pfx
+*.p12
+.DS_Store
+Thumbs.db
