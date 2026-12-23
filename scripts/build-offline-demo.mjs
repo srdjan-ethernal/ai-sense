@@ -26,9 +26,14 @@ const checked=spawnSync(process.execPath,['--check','--input-type=module'],{inpu
 if(checked.status!==0)throw new Error(checked.stderr||'Offline script syntax check failed.');
 html=html.replace('<link rel="stylesheet" href="/styles.css">',`<style>${css}</style>`).replace('<script type="module" src="/app.js"></script>',`<script type="module">${code.replaceAll('</script','<\\/script')}</script>`);
 const pages=process.argv.includes('--pages');
-const destination=pages?new URL('../docs/',import.meta.url):new URL('../../outputs/',root);
+const destination=pages?new URL('../docs/demo/',import.meta.url):new URL('../../outputs/',root);
 if(pages)html=html.replaceAll('Offline demo','Public demo').replaceAll('Offline demonstration','Public demonstration');
+if(pages)html=html.replace('<span class="small-note">Public demo</span>','<a class="small-note" href="../" aria-label="Back to AI Sense website">AI Sense website ↗</a>');
+if(pages)html=html.replace('</head>','<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"></head>');
 await mkdir(destination,{recursive:true});
 await writeFile(new URL(pages?'index.html':'AI_Sense_Demo.html',destination),html);
-if(pages)await writeFile(new URL('.nojekyll',destination),'');
-console.log(pages?'Built GitHub Pages synthetic demonstration in docs/.':'Built self-contained offline synthetic demonstration.');
+if(pages){
+ await writeFile(new URL('../.nojekyll',destination),'');
+ await import('./build-landing-assets.mjs');
+}
+console.log(pages?'Built GitHub Pages demonstration in docs/demo/; preserved the landing page.':'Built self-contained offline synthetic demonstration.');

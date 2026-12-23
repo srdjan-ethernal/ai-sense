@@ -2,9 +2,16 @@
 
 An initial research platform for breath-sensor data. Built for Ethernal / AI Sense.
 
-## GitHub Pages demonstration
+## GitHub Pages website and demonstration
 
-The public demonstration lives in `docs/index.html`. It is self-contained and works under a repository subpath, with no external assets, credentials or backend service. Select **Load synthetic demo** to explore 18 generated profiles. The demo stores synthetic workspace state only in the visitor's browser. Research-signal imports are disabled in this public demonstration.
+The public website lives in `docs/index.html`. It includes the 60-second English product video at the top, a platform overview, a proposed research pilot, FAQs and links to Ethernal and the source repository. Video playback is user-initiated, with native controls, inline mobile playback and an MP4 download fallback. The video has on-screen text and no audio. All landing-page assets are served from this repository; there are no analytics, external fonts or embedded third-party players.
+
+The functional public demonstration lives in `docs/demo/index.html` and is linked as **Explore live demo**. It is self-contained and works under a repository subpath, with no credentials or backend service. Select **Load synthetic demo** to explore 18 generated profiles. The demo stores synthetic workspace state only in the visitor's browser. Research-signal imports are disabled in this public demonstration. Existing demo state is retained because the storage key and origin are unchanged.
+
+Public routes:
+
+- Landing page: `https://srdjan-ethernal.github.io/ai-sense/`
+- Synthetic demonstration: `https://srdjan-ethernal.github.io/ai-sense/demo/`
 
 Rebuild after editing the application:
 
@@ -12,7 +19,7 @@ Rebuild after editing the application:
 node scripts/build-offline-demo.mjs --pages
 ```
 
-Publish from the `main` branch, `/docs` folder in **Settings → Pages**. GitHub Pages serves the demonstration; run the Node server below for the server-backed research workflow. The included CI checks tests and confirms the committed Pages output matches the source.
+The Pages build regenerates only the demo and synthetic signal illustration; it preserves the hand-authored landing page and video. Publish from the `main` branch, `/docs` folder in **Settings → Pages**. GitHub Pages serves both public routes; run the Node server below for the server-backed research workflow. The included CI checks tests, browser-script syntax, local website links and reproducible generated output.
 
 An offline HTML demonstration can also be generated with `node scripts/build-offline-demo.mjs`. It uses browser-local storage when available and does not connect devices or accept research-signal imports. The source project below includes the actual server-backed import workflow.
 
@@ -81,7 +88,9 @@ The local server is a loopback-only single-owner development service. The hosted
 ```powershell
 node --test tests/core.test.mjs tests/api.test.mjs
 node --check public/app.js
+node --check docs/landing.js
 node scripts/build-offline-demo.mjs --pages
+node scripts/check-pages.mjs
 ```
 
 For an optional Cloudflare/Sites Worker deployment, create a private `.openai/hosting.json` from `hosting.example.json` and set the project ID for your own hosting account. Run `node scripts/build.mjs` and `node --check dist/server/index.js`. This separate dependency-free build embeds the frontend into `dist/server/index.js` and copies the hosting manifest and ordered schema migration to `dist/.openai/`. The private hosting manifest is intentionally excluded from Git. The D1 migration is schema-only; demonstration data is seeded only through the explicit demo action.

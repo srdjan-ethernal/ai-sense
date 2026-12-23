@@ -16,8 +16,12 @@ jobs:
       - name: Test core analysis and API
         run: node --test tests/core.test.mjs tests/api.test.mjs
       - name: Check browser module
-        run: node --check public/app.js
+        run: |
+          node --check public/app.js
+          node --check docs/landing.js
       - name: Verify reproducible Pages output
         run: |
           node scripts/build-offline-demo.mjs --pages
           git diff --exit-code -- docs/
+      - name: Check Pages routes and assets
+        run: node scripts/check-pages.mjs
