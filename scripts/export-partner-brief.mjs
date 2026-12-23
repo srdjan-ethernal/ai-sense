@@ -1,0 +1,9 @@
+import {writeFile,mkdir} from 'node:fs/promises';
+import {PARTNERS,VERIFIED_DATE} from '../catalog.mjs';
+import {makeSignal} from '../core.mjs';
+const text='# AI Sense — startup and research partner access\n\nVerified: '+VERIFIED_DATE+'. Public sources only. No outreach sent.\n\n'+PARTNERS.map(p=>`## ${p.name}\n\n- Route: ${p.type}\n- Status: ${p.status}\n- Fit: ${p.fit}\n\n${p.detail}\n\nAsk: ${p.ask}\n\nSource: ${p.url}\n${p.extra_url?'\nProgram update: '+p.extra_url+'\n':''}`).join('\n')+'\n## Priority for the breath research pilot\n\nOwlstone plus an eligible academic/clinical institution for sample collection and reference analysis; Aryballe for OEM/raw-signal feasibility; Bosch for low-cost sensor experiments. Breathomix is a potential clinical research partner whose external model/data rights need negotiation. No hardware was purchased or connected.\n\n## Proposed partnership request\n\nAI Sense is an early research prototype for coded breath signals, collection QC and exploratory reference comparison. Request: a bounded 8–12 week engineering feasibility evaluation, SDK/raw-data access, a technical contact, and a clear estimate for hardware, consumables, software and analysis. Confirm eligibility for a Serbia-based startup, human-breath suitability, academic-partner requirements, device servicing, sensor replacement and IP/data/model ownership. Evaluation duration is a proposal, not a vendor offer.\n';
+await writeFile(new URL('../AI_Sense_Partner_Brief.md',import.meta.url),text);
+await mkdir(new URL('../examples/',import.meta.url),{recursive:true});
+const rows=makeSignal();const keys=Object.keys(rows[0]);
+await writeFile(new URL('../examples/AI_Sense_Synthetic_Template.csv',import.meta.url),keys.join(',')+'\n'+rows.map(r=>keys.map(k=>r[k]).join(',')).join('\n'));
+console.log('Exported partner brief and synthetic example CSV.');
