@@ -19,7 +19,7 @@ Rebuild after editing the application:
 node scripts/build-offline-demo.mjs --pages
 ```
 
-The Pages build regenerates only the demo and synthetic signal illustration; it preserves the hand-authored landing page and video. Publish from the `main` branch, `/docs` folder in **Settings → Pages**. GitHub Pages serves both public routes; run the Node server below for the server-backed research workflow. The included CI checks tests, browser-script syntax, local website links and reproducible generated output.
+The Pages build regenerates only the demo and synthetic signal illustration; it preserves the hand-authored landing page and video. In **Settings → Pages**, select **GitHub Actions** as the source. On pushes to `main`, the included workflow verifies tests, browser-script syntax, local links and reproducible generated output, then publishes only `docs/`. Pull requests run verification without deployment. A manual run is also available from the Actions tab. GitHub Pages serves both public routes; run the Node server below for the server-backed research workflow.
 
 An offline HTML demonstration can also be generated with `node scripts/build-offline-demo.mjs`. It uses browser-local storage when available and does not connect devices or accept research-signal imports. The source project below includes the actual server-backed import workflow.
 

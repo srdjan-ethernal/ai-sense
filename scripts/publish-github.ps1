@@ -36,7 +36,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Push failed; no force push was attempted.' }
     $pagesConfiguration = Join-Path ([IO.Path]::GetTempPath()) ('ai-sense-pages-' + [guid]::NewGuid().ToString('N') + '.json')
     try {
-        '{"build_type":"legacy","source":{"branch":"main","path":"/docs"}}' | Set-Content -LiteralPath $pagesConfiguration -Encoding utf8
+        '{"build_type":"workflow"}' | Set-Content -LiteralPath $pagesConfiguration -Encoding utf8
         gh api "repos/$fullName/pages" --silent 2>$null
         $verb = if ($LASTEXITCODE -eq 0) { 'PUT' } else { 'POST' }
         gh api --method $verb "repos/$fullName/pages" --input $pagesConfiguration
